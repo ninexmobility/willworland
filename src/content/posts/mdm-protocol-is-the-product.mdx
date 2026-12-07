@@ -40,7 +40,7 @@ But it's worth being clear about what you're evaluating when you compare MDM pla
 
 Here's what's actually running every time any management platform "manages" a device. It's the same stack, regardless of vendor:
 
-**On Apple:** The device enrolls via a signed mobileconfig pointing it at the MDM server. All communication runs through [APNs](https://developer.apple.com/documentation/devicemanagement/implementing-device-management#Communicate-with-Devices-through-APNs) as the push layer. The MDM server sends a push, the device calls back to retrieve queued commands, executes them, reports status. Configuration is delivered as signed XML payloads. Since iOS 15 and macOS 13, DDM adds a parallel channel using JSON declarations with a proactive status callback model. That's it. Every Apple MDM on the market is a wrapper around this flow.
+**On Apple:** The device enrolls via a signed mobileconfig pointing it at the MDM server. All communication runs through [APNs](https://developer.apple.com/documentation/devicemanagement/sending-mdm-commands-to-a-device) as the push layer. The MDM server sends a push, the device calls back to retrieve queued commands, executes them, reports status. Configuration is delivered as signed XML payloads. Since iOS 15 and macOS 13, DDM adds a parallel channel using JSON declarations with a proactive status callback model. That's it. Every Apple MDM on the market is a wrapper around this flow.
 
 **On Android:** Android Enterprise defines the management surface via a Device Policy Controller — either Google's own Android Device Policy app or a vendor-supplied DPC for specialized deployments. The DPC applies policies defined by the EMM server via the Android Management API. Managed Google Play handles app distribution. Knox adds Samsung-specific APIs for deeper hardware control. Zebra's EMDK and StageNow layer on top of that for industrial-grade configuration. Every Android EMM is a wrapper around this stack.
 
@@ -98,7 +98,7 @@ After fifteen years and more platform migrations than I can count, that's the fr
     <li><a href="https://fleetdm.com" target="_blank" rel="noopener noreferrer">Fleet — open source, GitOps-native MDM with Linux support</a></li>
     <li><a href="https://mqtt.org" target="_blank" rel="noopener noreferrer">MQTT — lightweight IoT messaging protocol</a></li>
     <li><a href="https://www.openmobilealliance.org/lwm2m" target="_blank" rel="noopener noreferrer">LwM2M — OMA Lightweight M2M device management standard</a></li>
-    <li><a href="https://developer.apple.com/documentation/devicemanagement/implementing-device-management#Communicate-with-Devices-through-APNs" target="_blank" rel="noopener noreferrer">Communicating with devices through APNs — Apple Developer</a></li>
+    <li><a href="https://developer.apple.com/documentation/devicemanagement/sending-mdm-commands-to-a-device" target="_blank" rel="noopener noreferrer">Sending MDM commands to a device (APNs) — Apple Developer</a></li>
   </ul>
 </div>
 
