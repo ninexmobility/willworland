@@ -11,13 +11,25 @@ interface Props {
   title: string;
   date: Date;
   summary: string;
+  seoTitle?: string;
+  seoDescription?: string;
   tags?: string[];
   cover?: string;
   coverAlt?: string;
   coverCredit?: { name: string; url: string };
 }
 
-const { title, date, summary, tags = [], cover, coverAlt, coverCredit } = Astro.props;
+const {
+  title,
+  date,
+  summary,
+  seoTitle,
+  seoDescription,
+  tags = [],
+  cover,
+  coverAlt,
+  coverCredit,
+} = Astro.props;
 const jsonLd = blogPostingSchema({
   title,
   summary,
@@ -29,8 +41,8 @@ const jsonLd = blogPostingSchema({
 ---
 
 <BaseLayout
-  title={title}
-  description={summary}
+  title={seoTitle ?? title}
+  description={seoDescription ?? summary}
   image={cover}
   imageAlt={coverAlt}
   type="article"

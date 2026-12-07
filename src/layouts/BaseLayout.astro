@@ -28,7 +28,9 @@ const {
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title ? `${title} — Will Worland` : site.title;
+// Skip the name suffix when it would push the title past ~60 chars (search results truncate there).
+const suffixed = title ? `${title} — Will Worland` : site.title;
+const fullTitle = title && suffixed.length > 60 ? title : suffixed;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogImage = image
   ? new URL(image, site.url).toString()

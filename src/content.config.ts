@@ -7,6 +7,9 @@ const posts = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
+    // Optional <title>/meta description overrides when title/summary are too long for search results.
+    seoTitle: z.string().max(60).optional(),
+    seoDescription: z.string().max(160).optional(),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
