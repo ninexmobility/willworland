@@ -13,6 +13,8 @@ interface Props {
   noindex?: boolean;
   type?: "website" | "article";
   publishedTime?: string;
+  /** schema.org JSON-LD object(s) to emit in <head>. */
+  jsonLd?: object | object[];
 }
 
 const {
@@ -23,6 +25,7 @@ const {
   noindex = false,
   type = "website",
   publishedTime,
+  jsonLd,
 } = Astro.props;
 
 const fullTitle = title ? `${title} — Will Worland` : site.title;
@@ -30,6 +33,9 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogImage = image
   ? new URL(image, site.url).toString()
   : new URL("/will.jpg", site.url).toString();
+const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// Escape "<" so a string in the data can't close the script tag.
+const toJsonLd = (data: object) => JSON.stringify(data).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -69,6 +75,12 @@ const ogImage = image
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+    {
+      jsonLdBlocks.map((data) => (
+        <script type="application/ld+json" set:html={toJsonLd(data)} />
+      ))
+    }
 
     {/* Google Fonts */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
