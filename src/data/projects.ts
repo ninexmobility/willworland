@@ -16,7 +16,7 @@ export const projects: ProjectCard[] = [
     tech: ["Consulting", "IT Services", "MDM", "Business"],
     link: "https://oakandashtech.com",
     coverImage: {
-      src: "/oakandashtech-screenshot.png",
+      src: "/oakandashtech-screenshot.jpg",
       alt: "Oak & Ash Tech website screenshot",
     },
   },
@@ -50,7 +50,7 @@ export const projects: ProjectCard[] = [
     tech: ["Design", "Development", "Creative", "Studio"],
     link: "https://neuronomadstudios.com",
     coverImage: {
-      src: "/neuronomadstudios-screenshot.png",
+      src: "/neuronomadstudios-screenshot.jpg",
       alt: "Neuro Nomad Studios website screenshot",
     },
   },

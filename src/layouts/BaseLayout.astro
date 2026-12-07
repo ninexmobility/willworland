@@ -29,7 +29,7 @@ const fullTitle = title ? `${title} — Will Worland` : site.title;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogImage = image
   ? new URL(image, site.url).toString()
-  : new URL("/will.png", site.url).toString();
+  : new URL("/will.jpg", site.url).toString();
 ---
 
 <!doctype html>
@@ -44,8 +44,8 @@ const ogImage = image
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
 
-    <link rel="icon" type="image/png" href="/will.png" />
-    <link rel="apple-touch-icon" href="/will.png" />
+    <link rel="icon" type="image/png" href="/will-icon.png" />
+    <link rel="apple-touch-icon" href="/will-icon.png" />
 
     <link
       rel="alternate"
