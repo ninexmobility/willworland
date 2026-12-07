@@ -6,7 +6,6 @@ import Icon from "~/components/Icon.astro";
 import { personSchema } from "~/lib/structured-data";
 
 const downloads = [
-  { format: "pdf", label: "PDF", icon: "file-pdf", href: "/resume.pdf" },
   { format: "md", label: "Markdown", icon: "file-text", href: "/resume.md" },
   { format: "txt", label: "Plain text", icon: "file", href: "/resume.txt" },
   { format: "json", label: "JSON Resume", icon: "file-code", href: "/resume.json" },
@@ -68,7 +67,7 @@ const downloads = [
         All formats are generated from a single source of truth and stay in sync
         with this page.
       </p>
-      <div class="mt-4 grid gap-2 sm:grid-cols-2">
+      <div class="mt-4 grid gap-2 sm:grid-cols-3">
         {
           downloads.map((d) => (
             <a
