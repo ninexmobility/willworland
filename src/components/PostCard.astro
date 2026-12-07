@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import FormattedDate from "./FormattedDate.astro";
 import Tag from "./Tag.astro";
 import Icon from "./Icon.astro";
+import Img from "./Img.astro";
 
 interface Props {
   post: CollectionEntry<"posts">;
@@ -27,12 +28,11 @@ const href = `/blog/${post.id}/`;
         aria-hidden="true"
         tabindex="-1"
       >
-        <img
+        <Img
           src={cover}
           alt={coverAlt ?? title}
-          loading={eager ? "eager" : "lazy"}
-          fetchpriority={eager ? "high" : undefined}
-          decoding="async"
+          eager={eager}
+          sizes="(min-width: 640px) 192px, calc(100vw - 2rem)"
           class="h-40 w-full object-cover sm:h-full"
         />
       </a>

@@ -3,6 +3,7 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import { resume } from "~/data/resume";
 import { contact } from "~/data/socials";
 import Icon from "~/components/Icon.astro";
+import Img from "~/components/Img.astro";
 import { personSchema } from "~/lib/structured-data";
 
 const downloads = [
@@ -20,11 +21,11 @@ const downloads = [
   <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
     {/* Header */}
     <header class="flex flex-col gap-6 sm:flex-row sm:items-start">
-      <img
+      <Img
         src="/will-avatar.jpg"
         alt={resume.name}
-        width="96"
-        height="96"
+        eager
+        sizes="80px"
         class="h-20 w-20 shrink-0 rounded-full border border-ink-200 object-cover dark:border-ink-800"
       />
       <div class="space-y-1">

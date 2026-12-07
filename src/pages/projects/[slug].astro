@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import Tag from "~/components/Tag.astro";
 import Icon from "~/components/Icon.astro";
+import Img from "~/components/Img.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -58,9 +59,11 @@ const {
     {
       images.length > 0 && (
         <figure class="mt-8">
-          <img
+          <Img
             src={images[0].src}
             alt={images[0].alt}
+            eager
+            sizes="(min-width: 768px) 720px, calc(100vw - 2rem)"
             class="w-full rounded-md border border-ink-200 object-cover dark:border-ink-800"
           />
           {images[0].caption && (
@@ -127,10 +130,10 @@ const {
                 data-lightbox-alt={img.alt}
                 data-lightbox-caption={img.caption ?? ""}
               >
-                <img
+                <Img
                   src={img.src}
                   alt={img.alt}
-                  loading="lazy"
+                  sizes="(min-width: 1024px) 232px, (min-width: 768px) 354px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 2rem)"
                   class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />
                 {img.caption && (

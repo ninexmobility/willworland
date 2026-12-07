@@ -9,6 +9,8 @@ cover: /mobilauncher/main.jpg
 coverAlt: MobiLauncher operations dashboard on a Zebra Android device
 ---
 
+import Img from "~/components/Img.astro";
+
 Nobody sets out wanting to build an MDM kiosk launcher. You get handed a rugged Android device, a URL, and a requirement like "make it impossible for the user to do anything except this." A few months later you're debugging a locked-down WebView on hardware that doesn't care how polished your local Chrome experience was.
 
 That's MobiLauncher. It's a static React and TypeScript app that ships as flat assets, launches inside SOTI MobiControl, and shapes itself at runtime based on device-side attributes and macros. Building it taught me more about reliability, diagnosability, and defensive UI than most normal web work ever will.
@@ -35,15 +37,15 @@ It also means your runtime contract is only as clean as your MDM configuration. 
 
 <div class="shot-grid three">
   <figure>
-    <img src="/mobilauncher/menu.jpg" alt="Overflow menu in MobiLauncher with device info and tools entries" />
+    <Img sizes="(min-width: 768px) 229px, (min-width: 640px) calc(33vw - 2rem), calc(100vw - 2rem)" src="/mobilauncher/menu.jpg" alt="Overflow menu in MobiLauncher with device info and tools entries" />
     <figcaption>The launcher exposes device-aware actions directly in the shell instead of forcing users back into the MDM agent.</figcaption>
   </figure>
   <figure>
-    <img src="/mobilauncher/tools-dialog.jpg" alt="Tools dialog in MobiLauncher with operational actions like LTE discovery and restart agent" />
+    <Img sizes="(min-width: 768px) 229px, (min-width: 640px) calc(33vw - 2rem), calc(100vw - 2rem)" src="/mobilauncher/tools-dialog.jpg" alt="Tools dialog in MobiLauncher with operational actions like LTE discovery and restart agent" />
     <figcaption>Operational tools are mapped to macros and device workflows the MDM agent can actually execute.</figcaption>
   </figure>
   <figure>
-    <img src="/mobilauncher/eng-tools.jpg" alt="Engineer tools dialog in MobiLauncher with device info, VPN test, logs, and display controls" />
+    <Img sizes="(min-width: 768px) 229px, (min-width: 640px) calc(33vw - 2rem), calc(100vw - 2rem)" src="/mobilauncher/eng-tools.jpg" alt="Engineer tools dialog in MobiLauncher with device info, VPN test, logs, and display controls" />
     <figcaption>One layer deeper, engineering tools give support staff a controlled way to diagnose or recover a device without leaving the launcher.</figcaption>
   </figure>
 </div>
@@ -56,11 +58,11 @@ The solution is simple and surprisingly durable: the MDM layer injects values in
 
 <div class="shot-grid">
   <figure>
-    <img src="/mobilauncher/index.png" alt="HTML index file with MobiControl-injected data attributes on the document element" />
+    <Img sizes="(min-width: 768px) 352px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 2rem)" src="/mobilauncher/index.png" alt="HTML index file with MobiControl-injected data attributes on the document element" />
     <figcaption>Launch-time attributes on the root element let the same bundle identify the device, group, business context, theme, and enabled tools before React mounts.</figcaption>
   </figure>
   <figure>
-    <img src="/mobilauncher/config001.jpg" alt="Operations JSON configuration defining a modern shell and launcher tiles" />
+    <Img sizes="(min-width: 768px) 352px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 2rem)" src="/mobilauncher/config001.jpg" alt="Operations JSON configuration defining a modern shell and launcher tiles" />
     <figcaption>Per-lob configuration controls the shell, tiles, labels, and actions, which keeps tenant variation out of the compiled code path.</figcaption>
   </figure>
 </div>
@@ -79,11 +81,11 @@ MobiLauncher eventually grew a support path that exposed device info, runtime in
 
 <div class="shot-grid">
   <figure>
-    <img src="/mobilauncher/device-info.jpg" alt="Device info panel in MobiLauncher showing Zebra ET45 details, storage, signal, VPN, and network data" />
+    <Img sizes="(min-width: 768px) 352px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 2rem)" src="/mobilauncher/device-info.jpg" alt="Device info panel in MobiLauncher showing Zebra ET45 details, storage, signal, VPN, and network data" />
     <figcaption>Device info makes the live operating context visible: model, asset, storage, signal, VPN, and network state in one place.</figcaption>
   </figure>
   <figure>
-    <img src="/mobilauncher/log.jpg" alt="Launcher logs screen in MobiLauncher showing runtime inputs and config load events" />
+    <Img sizes="(min-width: 768px) 352px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 2rem)" src="/mobilauncher/log.jpg" alt="Launcher logs screen in MobiLauncher showing runtime inputs and config load events" />
     <figcaption>Launcher logs surface config resolution, locale loading, and bad keys so support can see what happened before the UI drifted.</figcaption>
   </figure>
 </div>

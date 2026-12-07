@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import Icon from "~/components/Icon.astro";
+import Img from "~/components/Img.astro";
 
 const contactEmail = "me@willworland.com";
 
@@ -70,7 +71,7 @@ const mailto = (name: string) => {
 
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
-        pets.map((pet) => (
+        pets.map((pet, i) => (
           <article class="group flex flex-col overflow-hidden rounded-lg border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900/40">
             <button
               type="button"
@@ -78,10 +79,11 @@ const mailto = (name: string) => {
               data-pet={pet.id}
               aria-label={`View photos of ${pet.name}`}
             >
-              <img
+              <Img
                 src={pet.cover}
                 alt={`${pet.name} — ${pet.breed}`}
-                loading="lazy"
+                eager={i === 0}
+                sizes="(min-width: 1024px) 309px, (min-width: 640px) calc(50vw - 2.25rem), calc(100vw - 2rem)"
                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <span class="absolute bottom-2 right-2 rounded-full bg-ink-950/70 px-2 py-1 text-xs font-medium text-white backdrop-blur">
@@ -145,10 +147,10 @@ const mailto = (name: string) => {
               />
             )}
             {pet.images.map((src, i) => (
-              <img
+              <Img
                 src={src}
                 alt={`${pet.name} — photo ${i + 1}`}
-                loading="lazy"
+                sizes="(min-width: 640px) 356px, calc(92vw - 2.5rem)"
                 class="w-full rounded-md object-cover"
               />
             ))}

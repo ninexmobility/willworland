@@ -1,5 +1,24 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join, parse } from "node:path";
+
+// WebP variants written by scripts/make-webp.py next to the source image
+// (public/path/name-<w>.webp), smallest first. Empty for remote URLs or when none exist.
+export function webpVariants(src: string | undefined): { src: string; width: number }[] {
+  if (!src || !src.startsWith("/")) return [];
+  const { dir, name } = parse(src);
+  let files: string[];
+  try {
+    files = readdirSync(join(process.cwd(), "public", dir));
+  } catch {
+    return [];
+  }
+  const re = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(\\d+)\\.webp$`);
+  return files
+    .map((f) => re.exec(f))
+    .filter((m): m is RegExpExecArray => m !== null)
+    .map((m) => ({ src: join(dirname(src), m[0]), width: Number(m[1]) }))
+    .sort((a, b) => a.width - b.width);
+}
 
 // Build-time intrinsic size of an image in public/ (JPEG or PNG), so <img> tags can
 // carry width/height. Returns undefined for remote URLs or unknown formats.

@@ -6,7 +6,7 @@ import Giscus from "~/components/Giscus.astro";
 import Icon from "~/components/Icon.astro";
 import { site } from "~/data/site";
 import { blogPostingSchema } from "~/lib/structured-data";
-import { publicImageSize } from "~/lib/image-size";
+import Img from "~/components/Img.astro";
 
 interface Props {
   title: string;
@@ -39,7 +39,6 @@ const jsonLd = blogPostingSchema({
   image: cover,
   tags,
 });
-const coverSize = publicImageSize(cover);
 ---
 
 <BaseLayout
@@ -82,12 +81,11 @@ const coverSize = publicImageSize(cover);
     {
       cover && (
         <figure class="mb-10">
-          <img
+          <Img
             src={cover}
             alt={coverAlt ?? title}
-            width={coverSize?.width}
-            height={coverSize?.height}
-            fetchpriority="high"
+            eager
+            sizes="(min-width: 768px) 720px, calc(100vw - 2rem)"
             class="w-full rounded-md border border-ink-200 dark:border-ink-800"
           />
           {coverCredit && (

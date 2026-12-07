@@ -8,6 +8,8 @@ cover: /caveman-mobility.jpg
 coverAlt: Cave people gathered around glowing mobile device interfaces painted on a cave wall — a metaphor for how long humans have been figuring out device management
 ---
 
+import Img from "~/components/Img.astro";
+
 I was early. Not "early adopter reading the blogs" early — early in the sense that I was working for one of the first companies in the enterprise mobility management service provider space when the platforms we now take for granted were still figuring out what they were.
 
 The company was Enterprise Mobile. We eventually became Intermec, and then Honeywell Scanning and Mobility. But in those early days, we were sitting across from enterprise customers who needed their mobile device fleets managed, and we were picking up whatever tools existed to do it. SOTI Pocket Controller. BlackBerry BES. Afaria. MobileIron. Wavelink Avalanche for the rugged frontline device programs. And a Wi-Fi network management platform called Wandering WiFi — which, if that name doesn't ring a bell, you probably know it better by what it became: AirWatch. We were running it before it pivoted to MDM, before it became the market leader, and well before VMware wrote a $1.54 billion check to acquire it in 2014. We weren't evaluating platforms from a position of expertise — we were building that expertise in real time, on real customer deployments, often with software that was still finding its footing.
@@ -23,7 +25,7 @@ Then you work with enough customers running different platforms and something st
 At first I chalked it up to coincidence. Then I chalked it up to the customers having similar requirements. It took a while longer to understand what was actually happening: the platforms weren't differentiated at the level that mattered. They were all sitting on top of the same OS APIs, the same device management protocols, the same manufacturer-defined management surfaces. Wavelink Avalanche was managing the same Zebra and Honeywell rugged devices as SOTI — different console, same underlying device APIs. Wandering WiFi pivoted to MDM and became AirWatch not because it invented new management capabilities, but because the smartphone boom created demand for the same model applied to a new device category. The logo on the console was the variable. The protocol underneath was the constant.
 
 <figure>
-  <img src="/history-mdm.jpg" alt="Mobile device evolution timeline showing the progression from feature phones through smartphones, tablets, laptops and IoT devices" />
+  <Img sizes="(min-width: 768px) 720px, calc(100vw - 2rem)" src="/history-mdm.jpg" alt="Mobile device evolution timeline showing the progression from feature phones through smartphones, tablets, laptops and IoT devices" />
   <figcaption>Every generation, every form factor — different logos, same underlying protocols. The console changed. The protocol didn't.</figcaption>
 </figure>
 
@@ -43,11 +45,11 @@ I ran into this head-on while building MobiLauncher at Enterprise Mobility. Mobi
 
 <div class="shot-grid">
   <figure>
-    <img src="/tc75.jpg" alt="Zebra TC75 rugged Android handheld — the kind of device MobiLauncher was built to run on" />
+    <Img sizes="(min-width: 768px) 352px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 2rem)" src="/tc75.jpg" alt="Zebra TC75 rugged Android handheld — the kind of device MobiLauncher was built to run on" />
     <figcaption>Zebra TC75 — the handheld fleet MobiLauncher was designed for. No DevTools, no hot reload.</figcaption>
   </figure>
   <figure>
-    <img src="/et56.jpg" alt="Zebra ET56 rugged Android tablet — enterprise device running MobiLauncher in a SOTI MobiControl lockdown profile" />
+    <Img sizes="(min-width: 768px) 352px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 2rem)" src="/et56.jpg" alt="Zebra ET56 rugged Android tablet — enterprise device running MobiLauncher in a SOTI MobiControl lockdown profile" />
     <figcaption>Zebra ET56 tablet variant. If it doesn't work on this hardware, it doesn't ship.</figcaption>
   </figure>
 </div>
@@ -69,7 +71,7 @@ Here's what fifteen years and more platform migrations than I can accurately cou
 **Platform loyalty is a trap.** I've watched good engineers spend enormous energy defending a platform choice that was made three years ago under different constraints, long past the point where a different tool would have served them better. The platform is a vehicle, not an identity. The expertise you're building is in the underlying discipline — endpoint management, policy design, enrollment architecture, automation — not in one vendor's interpretation of it.
 
 <figure>
-  <img src="/dinosaur-code.jpg" alt="A cartoon dinosaur in a tie, typing at an old desktop computer in an office — a visual metaphor for clinging to outdated tools long past their usefulness" />
+  <Img sizes="(min-width: 768px) 720px, calc(100vw - 2rem)" src="/dinosaur-code.jpg" alt="A cartoon dinosaur in a tie, typing at an old desktop computer in an office — a visual metaphor for clinging to outdated tools long past their usefulness" />
   <figcaption>Still on the same MDM you picked in 2019 because you know it well? That's not expertise. That's familiarity.</figcaption>
 </figure>
 

@@ -1,0 +1,45 @@
+---
+// <img> for images in public/: adds intrinsic width/height, lazy loading by
+// default, and a WebP srcset when scripts/make-webp.py has generated variants
+// (public/path/name-<w>.webp). Falls back to a plain <img> for remote URLs or
+// images without variants. <picture> uses display:contents so the <img> keeps
+// laying out exactly as it would without the wrapper.
+import type { HTMLAttributes } from "astro/types";
+import { publicImageSize, webpVariants } from "~/lib/image-size";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "alt"> {
+  src: string;
+  alt: string;
+  /** `sizes` for the WebP srcset: the image's rendered width at each breakpoint. */
+  sizes?: string;
+  /** Above-the-fold / LCP image: eager + fetchpriority=high. */
+  eager?: boolean;
+}
+
+const { src, alt, sizes = "100vw", eager = false, ...rest } = Astro.props;
+const size = publicImageSize(src);
+const variants = webpVariants(src);
+const srcset = variants.map((v) => `${v.src} ${v.width}w`).join(", ");
+const imgAttrs = {
+  src,
+  alt,
+  width: size?.width,
+  height: size?.height,
+  loading: eager ? ("eager" as const) : ("lazy" as const),
+  fetchpriority: eager ? ("high" as const) : undefined,
+  decoding: "async" as const,
+  ...rest,
+};
+---
+
+{
+  variants.length > 0 ? (
+    <picture class="contents">
+      {/* hidden: under display:contents a <source> would otherwise become a flex/grid item and add a gap */}
+      <source type="image/webp" srcset={srcset} sizes={sizes} class="hidden" />
+      <img {...imgAttrs} />
+    </picture>
+  ) : (
+    <img {...imgAttrs} />
+  )
+}

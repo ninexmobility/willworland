@@ -102,6 +102,8 @@ Markdown body. Inline HTML blocks (`<div class="callout">`, `<div class="pullquo
 
 **Projects** live in [src/content/projects/](src/content/projects/). Project cards on `/projects` come from [src/data/projects.ts](src/data/projects.ts); only entries with a content collection file get a `/projects/:slug` detail page.
 
+**Images** go in `public/` as JPEG (max 1600 px, progressive). After adding or replacing one, run `uv run --with pillow python scripts/make-webp.py` to write resized WebP variants (`name-256/480/960/1440.webp`) and commit them. Render images with `<Img>` ([src/components/Img.astro](src/components/Img.astro)) — in MDX too (`import Img from "~/components/Img.astro";`, then `<Img src="/x.jpg" alt="…" sizes="…" />`). It adds width/height, lazy loading (pass `eager` for the above-the-fold/LCP image) and a WebP `srcset`; keep the JPEG as the `cover` so og:image stays a JPEG.
+
 ## Deployment (Cloudflare Pages)
 
 ```bash

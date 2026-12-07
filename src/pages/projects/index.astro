@@ -23,7 +23,7 @@ import { projects } from "~/data/projects";
     </header>
 
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {projects.map((p) => <ProjectCard project={p} />)}
+      {projects.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
     </div>
   </div>
 </BaseLayout>

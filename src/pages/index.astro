@@ -5,6 +5,7 @@ import { resume } from "~/data/resume";
 import { contact } from "~/data/socials";
 import PostCard from "~/components/PostCard.astro";
 import Icon from "~/components/Icon.astro";
+import Img from "~/components/Img.astro";
 import { personSchema, websiteSchema } from "~/lib/structured-data";
 
 const allPosts = await getCollection("posts", ({ data }) => !data.draft);
@@ -35,11 +36,11 @@ const quickLinks = [
   <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
     {/* Hero */}
     <section class="flex flex-col gap-8 sm:flex-row sm:items-start">
-      <img
+      <Img
         src="/will-avatar.jpg"
         alt={resume.name}
-        width="128"
-        height="128"
+        eager
+        sizes="(min-width: 640px) 128px, 96px"
         class="h-24 w-24 shrink-0 rounded-full border-2 border-accent-500 object-cover sm:h-32 sm:w-32"
       />
       <div class="space-y-4">

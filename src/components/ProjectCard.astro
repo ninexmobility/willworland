@@ -2,12 +2,15 @@
 import type { ProjectCard } from "~/data/projects";
 import Tag from "./Tag.astro";
 import Icon from "./Icon.astro";
+import Img from "./Img.astro";
 
 interface Props {
   project: ProjectCard;
+  /** Load the cover eagerly at high priority (first card, above the fold). */
+  eager?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, eager = false } = Astro.props;
 const isExternal = project.link?.startsWith("http") ?? false;
 ---
 
@@ -20,11 +23,11 @@ const isExternal = project.link?.startsWith("http") ?? false;
     class="block overflow-hidden"
     aria-label={`Open ${project.title}`}
   >
-    <img
+    <Img
       src={project.coverImage.src}
       alt={project.coverImage.alt}
-      loading="lazy"
-      decoding="async"
+      eager={eager}
+      sizes="(min-width: 1024px) 312px, (min-width: 640px) calc(50vw - 2.5rem), calc(100vw - 2rem)"
       class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
     />
   </a>
