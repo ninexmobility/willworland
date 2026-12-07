@@ -13,7 +13,7 @@ interface Props {
 
 const { post, compact = false, eager = false } = Astro.props;
 const { title, date, summary, tags, cover, coverAlt } = post.data;
-const href = `/blog/${post.id}`;
+const href = `/blog/${post.id}/`;
 ---
 
 <article

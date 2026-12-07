@@ -5,15 +5,18 @@ import ThemeToggle from "./ThemeToggle.astro";
 import Icon from "./Icon.astro";
 
 const path = Astro.url.pathname;
-const isActive = (p: string) =>
-  p === "/" ? path === p : path === p || path.startsWith(p + "/");
+const isActive = (p: string) => {
+  if (p === "/") return path === p;
+  const base = p.replace(/\/$/, "");
+  return path === base || path.startsWith(base + "/");
+};
 
 const navItems = [
-  { href: "/resume", label: "Resume" },
-  { href: "/uses", label: "Uses" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/pets", label: "Pets" },
+  { href: "/resume/", label: "Resume" },
+  { href: "/uses/", label: "Uses" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/pets/", label: "Pets" },
 ];
 ---
 

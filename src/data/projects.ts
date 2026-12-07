@@ -60,7 +60,7 @@ export const projects: ProjectCard[] = [
     description:
       "Customized Harbor Freight 'US GENERAL' mini toolbox for the car with foam cutouts and essentials.",
     tech: ["Automotive", "Organization", "Tools", "DIY"],
-    link: "/projects/hf-mini-toolbox",
+    link: "/projects/hf-mini-toolbox/",
     coverImage: {
       src: "/hf-toolbox/IMG_2034.jpg",
       alt: "HF mini toolbox exterior with decals",
