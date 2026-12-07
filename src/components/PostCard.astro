@@ -7,9 +7,11 @@ import Icon from "./Icon.astro";
 interface Props {
   post: CollectionEntry<"posts">;
   compact?: boolean;
+  /** Load the cover eagerly at high priority (use for the first card: it's usually the LCP image). */
+  eager?: boolean;
 }
 
-const { post, compact = false } = Astro.props;
+const { post, compact = false, eager = false } = Astro.props;
 const { title, date, summary, tags, cover, coverAlt } = post.data;
 const href = `/blog/${post.id}`;
 ---
@@ -28,7 +30,8 @@ const href = `/blog/${post.id}`;
         <img
           src={cover}
           alt={coverAlt ?? title}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
+          fetchpriority={eager ? "high" : undefined}
           decoding="async"
           class="h-40 w-full object-cover sm:h-full"
         />

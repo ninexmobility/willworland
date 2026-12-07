@@ -99,7 +99,7 @@ const quickLinks = [
         </a>
       </div>
       <div class="space-y-3">
-        {recentPosts.map((post) => <PostCard post={post} />)}
+        {recentPosts.map((post, i) => <PostCard post={post} eager={i === 0} />)}
       </div>
     </section>
 
