@@ -33,7 +33,7 @@ src/
 │   ├── uses.ts           # /uses page items
 │   ├── socials.ts        # GitHub, LinkedIn, email, phone
 │   ├── announcement.ts   # Top banner toggle
-│   └── site.ts           # Site metadata (name, url, shop link)
+│   └── site.ts           # Site metadata (name, url, description)
 ├── pages/
 │   ├── index.astro       # /
 │   ├── resume.astro      # /resume
