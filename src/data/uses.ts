@@ -52,10 +52,9 @@ export const usesData: UsesCategory[] = [
     title: "Terminal Setup",
     items: [
       {
-        name: "iTerm2 + Oh-My-Zsh",
-        description:
-          "iTerm2 with Oh-My-Zsh using the robbyrussell theme and customizations.",
-        url: "https://iterm2.com/",
+        name: "Ghostty + Oh My Zsh",
+        description: "Ghostty terminal with Oh My Zsh and customizations.",
+        url: "https://ghostty.org/",
       },
     ],
   },
