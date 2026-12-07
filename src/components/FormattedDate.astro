@@ -14,6 +14,8 @@ const display =
         year: "numeric",
         month: format === "long" ? "long" : "short",
         day: "numeric",
+        // Frontmatter dates are UTC midnight; without this, builds on a US machine show the day before.
+        timeZone: "UTC",
       });
 ---
 
